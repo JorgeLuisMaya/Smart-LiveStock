@@ -52,10 +52,20 @@
   
 </head>
 <body>
-  
-  
-  
-  
+  <!-- Service worker for notifications. -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/firebase-messaging-sw.js')
+          .then(function(registration) {
+            console.log('Service Worker registered with scope:', registration.scope);
+          })
+          .catch(function(err) {
+            console.error('Service Worker registration failed:', err);
+          });
+      });
+    }
+  </script>
   
   <script>
     {{flutter_bootstrap_js}}

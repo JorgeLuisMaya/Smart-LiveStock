@@ -1,0 +1,28 @@
+2026/11/29-22:55:30.838 1eb4 Reusing MANIFEST C:\Users\ordnb\AppData\Local\Temp\flutter_tools.28caa73f\flutter_tools_chrome_device.d3a7f6d8\Default\IndexedDB\http_localhost_63653.indexeddb.leveldb/MANIFEST-000001
+2026/11/29-22:55:30.838 1eb4 Recovering log #4
+2026/11/29-22:55:30.839 1eb4 Reusing old log C:\Users\ordnb\AppData\Local\Temp\flutter_tools.28caa73f\flutter_tools_chrome_device.d3a7f6d8\Default\IndexedDB\http_localhost_63653.indexeddb.leveldb/000004.log 
+2026/11/29-22:55:30.846 2ff0 Level-0 table #8: started
+2026/11/29-22:55:30.853 2ff0 Level-0 table #8: 1682 bytes OK
+2026/11/29-22:55:30.860 2ff0 Delete type=0 #4
+2026/11/29-22:55:30.861 198 Manual compaction at level-0 from '\x00\x03\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x04\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/29-22:55:30.968 2ff0 Level-0 table #10: started
+2026/11/29-22:55:30.973 2ff0 Level-0 table #10: 650 bytes OK
+2026/11/29-22:55:30.977 2ff0 Delete type=0 #7
+2026/11/29-22:55:30.978 198 Manual compaction at level-0 from '\x00\x04\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x05\x00\x00\x00' @ 0 : 0; will stop at '\x00\x04\x00\x00\x05' @ 97 : 1
+2026/11/29-22:55:30.978 198 Compacting 1@0 + 1@1 files
+2026/11/29-22:55:30.981 198 Generated table #11@0: 42 keys, 1270 bytes
+2026/11/29-22:55:30.981 198 Compacted 1@0 + 1@1 files => 1270 bytes
+2026/11/29-22:55:30.983 198 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/29-22:55:30.983 198 Delete type=2 #10
+2026/11/29-22:55:30.984 198 Manual compaction at level-0 from '\x00\x04\x00\x00\x05' @ 97 : 1 .. '\x00\x05\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/29-22:56:47.702 3cf0 Level-0 table #13: started
+2026/11/29-22:56:47.706 3cf0 Level-0 table #13: 5680 bytes OK
+2026/11/29-22:56:47.709 3cf0 Delete type=2 #8
+2026/11/29-22:56:47.709 3cf0 Delete type=0 #9
+2026/11/29-22:56:47.710 198 Manual compaction at level-0 from '\x00\x07\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at '\x00\x07\x00\x00\x05' @ 286 : 1
+2026/11/29-22:56:47.710 198 Compacting 1@0 + 1@1 files
+2026/11/29-22:56:47.714 198 Generated table #14@0: 139 keys, 3580 bytes
+2026/11/29-22:56:47.714 198 Compacted 1@0 + 1@1 files => 3580 bytes
+2026/11/29-22:56:47.716 198 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/29-22:56:47.717 198 Delete type=2 #13
+2026/11/29-22:56:47.717 198 Manual compaction at level-0 from '\x00\x07\x00\x00\x05' @ 286 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at (end)

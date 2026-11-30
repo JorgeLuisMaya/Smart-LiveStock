@@ -5,6 +5,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/index.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import '/push_notifications.dart';
 import 'login_page_model.dart';
 export 'login_page_model.dart';
 
@@ -336,6 +337,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                                         return;
                                       }
 
+                                      await PushNotifications.saveFCMToken();
                                       context.goNamedAuth(
                                           HomePageWidget.routeName,
                                           context.mounted);
