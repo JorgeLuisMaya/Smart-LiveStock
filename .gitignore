@@ -9,3 +9,5 @@ dist/
 *.ckpt
 # Widget Preview related
 .widget_preview/
+supabase/functions/push/service-account.js
+supabase/functions/push/service-account.json

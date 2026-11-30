@@ -6,6 +6,3 @@
 .env.keys
 .env.local
 .env.*.local
-
-service-account.js
-service-account.json
