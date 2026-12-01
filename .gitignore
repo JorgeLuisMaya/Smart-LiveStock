@@ -11,3 +11,4 @@ dist/
 .widget_preview/
 supabase/functions/service-account.js
 supabase/functions/service-account.json
+.env
