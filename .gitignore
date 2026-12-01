@@ -9,3 +9,4 @@ dist/
 *.ckpt
 # Widget Preview related
 .widget_preview/
+supabase\.temp
