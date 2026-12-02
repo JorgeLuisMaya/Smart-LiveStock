@@ -653,56 +653,80 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                             TableCell (
                                               verticalAlignment: TableCellVerticalAlignment.middle,
                                               child: Padding (
-                                                padding: EdgeInsets.all(8),
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                                 child: Text(measurement['measurement_id'].toString(),)
                                               )
                                             ),
                                             TableCell (
                                               verticalAlignment: TableCellVerticalAlignment.middle,
                                               child: Padding (
-                                                padding: EdgeInsets.all(8),
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                                 child: Text(measurement['station_id'].toString())
                                               )
                                             ),
                                             TableCell (
                                               verticalAlignment: TableCellVerticalAlignment.middle,
                                               child: Padding (
-                                                padding: EdgeInsets.all(8),
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                                 child: Text(measurement['measurement'].toString())
                                               )
                                             ),
                                             TableCell (
                                               verticalAlignment: TableCellVerticalAlignment.middle,
                                               child: Padding (
-                                                padding: EdgeInsets.all(8),
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                                 child: Text(measurement['weight_change'].toString())
                                               )
                                             ),
                                             TableCell (
                                               verticalAlignment: TableCellVerticalAlignment.middle,
                                               child: Padding (
-                                                padding: EdgeInsets.all(8),
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                                 child: Text(measurement['battery'].toString())
                                               )
                                             ),
                                             TableCell (
                                               verticalAlignment: TableCellVerticalAlignment.middle,
                                               child: Padding (
-                                                padding: EdgeInsets.all(8),
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                                 child: Text(measurement['possible_drinking_event'].toString())
                                               )
                                             ),
                                             TableCell (
                                               verticalAlignment: TableCellVerticalAlignment.middle,
                                               child: Padding (
-                                                padding: EdgeInsets.all(8),
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                                 child: Text(measurement['possible_refill_event'].toString())
                                               )
                                             ),
                                             TableCell (
                                               verticalAlignment: TableCellVerticalAlignment.middle,
                                               child: Padding (
-                                                padding: EdgeInsets.all(8),
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                                 child: Text(measurement['time'].toString())
                                               )
                                             ),
