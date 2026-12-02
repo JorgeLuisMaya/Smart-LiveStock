@@ -466,9 +466,9 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                 List<String> header = [];
                 header.add('Measurement ID');
                 header.add('Station ID');
-                header.add('Measurement');
-                header.add('Weight Change');
-                header.add('Battery Life');
+                header.add('Measurement (lb)');
+                header.add('Weight Change (lb)');
+                header.add('Battery %');
                 header.add('Possible Drinking Event');
                 header.add('Possible Refill Event');
                 header.add('Time');
@@ -601,21 +601,21 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.all(8),
-                                            child: Text('Measurement'),
+                                            child: Text('Measurement (lb)'),
                                           )
                                         ),
                                         TableCell (
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.all(8),
-                                            child: Text('Weight Change'),
+                                            child: Text('Weight Change (lb)'),
                                           )
                                         ),
                                         TableCell (
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.all(8),
-                                            child: Text('Battery Life'),
+                                            child: Text('Battery %'),
                                           )
                                         ),
                                         TableCell (
