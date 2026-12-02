@@ -305,7 +305,7 @@ class PushNotifications {
   static Future<void> removeFCMToken() async {
     try {
       final curUser = SupaFlow.client.auth.currentUser;
-  
+
       if (curUser == null) {
         debugPrint('User is not signed in.');
         return;
