@@ -528,7 +528,7 @@ class _CreateAccountPageWidgetState extends State<CreateAccountPageWidget> {
                         image: DecorationImage(
                           fit: BoxFit.cover,
                           image: CachedNetworkImageProvider(
-                            'https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1380&q=80',
+                            'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Flock_of_sheep.jpg/330px-Flock_of_sheep.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail',
                           ),
                         ),
                         borderRadius: BorderRadius.circular(16.0),

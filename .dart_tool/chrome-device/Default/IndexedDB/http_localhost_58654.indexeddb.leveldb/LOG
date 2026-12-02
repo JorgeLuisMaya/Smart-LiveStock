@@ -1,0 +1,21 @@
+2026/11/28-01:21:33.436 1818 Creating DB C:\Users\ordnb\AppData\Local\Temp\flutter_tools.383f2181\flutter_tools_chrome_device.f783588d\Default\IndexedDB\http_localhost_58654.indexeddb.leveldb since it was missing.
+2026/11/28-01:21:33.446 1818 Reusing MANIFEST C:\Users\ordnb\AppData\Local\Temp\flutter_tools.383f2181\flutter_tools_chrome_device.f783588d\Default\IndexedDB\http_localhost_58654.indexeddb.leveldb/MANIFEST-000001
+2026/11/28-01:21:33.458 21c0 Level-0 table #5: started
+2026/11/28-01:21:33.465 21c0 Level-0 table #5: 658 bytes OK
+2026/11/28-01:21:33.468 21c0 Delete type=0 #3
+2026/11/28-01:21:33.469 21c0 Manual compaction at level-0 from '\x00\x01\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x02\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/28-01:21:42.964 3e7c Level-0 table #7: started
+2026/11/28-01:21:42.968 3e7c Level-0 table #7: 1665 bytes OK
+2026/11/28-01:21:42.971 3e7c Delete type=0 #4
+2026/11/28-01:21:42.971 a6c Manual compaction at level-0 from '\x00\x03\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x04\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/28-01:21:43.085 3e7c Manual compaction at level-0 from '\x00\x04\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x05\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/28-01:22:53.323 21c0 Level-0 table #9: started
+2026/11/28-01:22:53.328 21c0 Level-0 table #9: 6138 bytes OK
+2026/11/28-01:22:53.331 21c0 Delete type=0 #6
+2026/11/28-01:22:53.332 a6c Manual compaction at level-0 from '\x00\x07\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at '\x00\x07\x00\x00\x05' @ 286 : 1
+2026/11/28-01:22:53.332 a6c Compacting 1@0 + 1@1 files
+2026/11/28-01:22:53.334 a6c Generated table #10@0: 141 keys, 3604 bytes
+2026/11/28-01:22:53.334 a6c Compacted 1@0 + 1@1 files => 3604 bytes
+2026/11/28-01:22:53.337 a6c compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/28-01:22:53.338 a6c Delete type=2 #9
+2026/11/28-01:22:53.338 a6c Manual compaction at level-0 from '\x00\x07\x00\x00\x05' @ 286 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at (end)

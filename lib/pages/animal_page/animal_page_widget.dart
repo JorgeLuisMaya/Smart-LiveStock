@@ -467,7 +467,10 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                 header.add('Measurement ID');
                 header.add('Station ID');
                 header.add('Measurement');
+                header.add('Weight Change');
                 header.add('Battery Life');
+                header.add('Possible Drinking Event');
+                header.add('Possible Refill Event');
                 header.add('Time');
 
                 // if (loggedIn) {
@@ -538,8 +541,11 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                           measurement_i['measurement_id'].toString(),
                           measurement_i['station_id'].toString(),
                           measurement_i['measurement'].toString(),
+                          measurement_i['weight_change'].toString(),
                           measurement_i['battery'].toString(),
-                          measurement_i['time'].toString()
+                          measurement_i['possible_drinking_event'].toString(),
+                          measurement_i['possible_refill_event'].toString(),
+                          measurement_i['time'].toString(),
                         ];
                         listOfLists.add(data);
                       }
@@ -574,7 +580,7 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                   children: [
                                     const TableRow(
                                       decoration: BoxDecoration(
-                                        color: Colors.blueAccent,
+                                        color: Color.fromARGB(255, 163, 197, 255),
                                       ),
                                       children: [     // The header for each column in the table
                                         TableCell (
@@ -602,7 +608,28 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.all(8),
+                                            child: Text('Weight Change'),
+                                          )
+                                        ),
+                                        TableCell (
+                                          verticalAlignment: TableCellVerticalAlignment.middle,
+                                          child: Padding (
+                                            padding: EdgeInsets.all(8),
                                             child: Text('Battery Life'),
+                                          )
+                                        ),
+                                        TableCell (
+                                          verticalAlignment: TableCellVerticalAlignment.middle,
+                                          child: Padding (
+                                            padding: EdgeInsets.all(8),
+                                            child: Text('Possible Drinking Event'),
+                                          )
+                                        ),
+                                        TableCell (
+                                          verticalAlignment: TableCellVerticalAlignment.middle,
+                                          child: Padding (
+                                            padding: EdgeInsets.all(8),
+                                            child: Text('Possible Refill Event'),
                                           )
                                         ),
                                         TableCell (
@@ -645,7 +672,28 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                               verticalAlignment: TableCellVerticalAlignment.middle,
                                               child: Padding (
                                                 padding: EdgeInsets.all(8),
+                                                child: Text(measurement['weight_change'].toString())
+                                              )
+                                            ),
+                                            TableCell (
+                                              verticalAlignment: TableCellVerticalAlignment.middle,
+                                              child: Padding (
+                                                padding: EdgeInsets.all(8),
                                                 child: Text(measurement['battery'].toString())
+                                              )
+                                            ),
+                                            TableCell (
+                                              verticalAlignment: TableCellVerticalAlignment.middle,
+                                              child: Padding (
+                                                padding: EdgeInsets.all(8),
+                                                child: Text(measurement['possible_drinking_event'].toString())
+                                              )
+                                            ),
+                                            TableCell (
+                                              verticalAlignment: TableCellVerticalAlignment.middle,
+                                              child: Padding (
+                                                padding: EdgeInsets.all(8),
+                                                child: Text(measurement['possible_refill_event'].toString())
                                               )
                                             ),
                                             TableCell (

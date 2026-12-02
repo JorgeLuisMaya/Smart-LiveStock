@@ -1,0 +1,43 @@
+2026/11/28-01:41:06.864 5fd8 Creating DB C:\Users\ordnb\AppData\Local\Temp\flutter_tools.3ccfff1f\flutter_tools_chrome_device.de3d1f2\Default\IndexedDB\http_localhost_51463.indexeddb.leveldb since it was missing.
+2026/11/28-01:41:06.873 5fd8 Reusing MANIFEST C:\Users\ordnb\AppData\Local\Temp\flutter_tools.3ccfff1f\flutter_tools_chrome_device.de3d1f2\Default\IndexedDB\http_localhost_51463.indexeddb.leveldb/MANIFEST-000001
+2026/11/28-01:41:06.884 2e40 Level-0 table #5: started
+2026/11/28-01:41:06.890 2e40 Level-0 table #5: 658 bytes OK
+2026/11/28-01:41:06.895 2e40 Delete type=0 #3
+2026/11/28-01:41:06.895 2e40 Manual compaction at level-0 from '\x00\x01\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x02\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/28-01:41:16.691 13c8 Level-0 table #7: started
+2026/11/28-01:41:16.696 13c8 Level-0 table #7: 1665 bytes OK
+2026/11/28-01:41:16.704 13c8 Delete type=0 #4
+2026/11/28-01:41:16.704 13c8 Manual compaction at level-0 from '\x00\x03\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x04\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/28-01:41:16.805 5fd8 Manual compaction at level-0 from '\x00\x04\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x05\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/28-01:41:57.745 2e40 Level-0 table #9: started
+2026/11/28-01:41:57.748 2e40 Level-0 table #9: 6078 bytes OK
+2026/11/28-01:41:57.752 2e40 Delete type=0 #6
+2026/11/28-01:41:57.752 13c8 Manual compaction at level-0 from '\x00\x07\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at '\x00\x07\x00\x00\x05' @ 286 : 1
+2026/11/28-01:41:57.752 13c8 Compacting 1@0 + 1@1 files
+2026/11/28-01:41:57.754 13c8 Generated table #10@0: 141 keys, 3607 bytes
+2026/11/28-01:41:57.754 13c8 Compacted 1@0 + 1@1 files => 3607 bytes
+2026/11/28-01:41:57.757 13c8 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/28-01:41:57.757 13c8 Delete type=2 #9
+2026/11/28-01:41:57.758 13c8 Manual compaction at level-0 from '\x00\x07\x00\x00\x05' @ 286 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/28-01:42:31.160 49d8 Level-0 table #12: started
+2026/11/28-01:42:31.165 49d8 Level-0 table #12: 647 bytes OK
+2026/11/28-01:42:31.169 49d8 Delete type=2 #7
+2026/11/28-01:42:31.169 49d8 Delete type=0 #8
+2026/11/28-01:42:31.170 2e40 Manual compaction at level-0 from '\x00\x08\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x09\x00\x00\x00' @ 0 : 0; will stop at '\x00\x08\x00\x00\x05' @ 305 : 1
+2026/11/28-01:42:31.170 2e40 Compacting 1@0 + 1@1 files
+2026/11/28-01:42:31.174 2e40 Generated table #13@0: 145 keys, 3638 bytes
+2026/11/28-01:42:31.174 2e40 Compacted 1@0 + 1@1 files => 3638 bytes
+2026/11/28-01:42:31.176 2e40 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/28-01:42:31.177 2e40 Delete type=2 #12
+2026/11/28-01:42:31.177 2e40 Manual compaction at level-0 from '\x00\x08\x00\x00\x05' @ 305 : 1 .. '\x00\x09\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/11/28-01:43:44.638 49d8 Level-0 table #15: started
+2026/11/28-01:43:44.643 49d8 Level-0 table #15: 647 bytes OK
+2026/11/28-01:43:44.647 49d8 Delete type=2 #10
+2026/11/28-01:43:44.647 49d8 Delete type=0 #11
+2026/11/28-01:43:44.648 5fd8 Manual compaction at level-0 from '\x00\x09\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x0a\x00\x00\x00' @ 0 : 0; will stop at '\x00\x09\x00\x00\x05' @ 324 : 1
+2026/11/28-01:43:44.648 5fd8 Compacting 1@0 + 1@1 files
+2026/11/28-01:43:44.650 5fd8 Generated table #16@0: 149 keys, 3791 bytes
+2026/11/28-01:43:44.650 5fd8 Compacted 1@0 + 1@1 files => 3791 bytes
+2026/11/28-01:43:44.652 5fd8 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/28-01:43:44.652 5fd8 Delete type=2 #15
+2026/11/28-01:43:44.653 5fd8 Manual compaction at level-0 from '\x00\x09\x00\x00\x05' @ 324 : 1 .. '\x00\x0a\x00\x00\x00' @ 0 : 0; will stop at (end)

@@ -8,6 +8,11 @@ import 'account_page_model.dart';
 export 'account_page_model.dart';
 // import '/auth/base_auth_user_provider.dart';
 import '/auth/supabase_auth/auth_util.dart';
+import 'package:flutter/foundation.dart';
+import '/push_notifications.dart';
+
+bool notificationsBool = false;
+String notificationsButton = 'Enable Push Notifications';
 
 class AccountPageWidget extends StatefulWidget {
   const AccountPageWidget({super.key});
@@ -23,6 +28,10 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
   late AccountPageModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
+
+  final _future = SupaFlow.client
+      .from('profiles')
+      .select('*');
 
   @override
   void initState() {
@@ -447,8 +456,9 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
           actions: [
             IconButton(
               icon: Icon(Icons.logout, color: Colors.black),
-              onPressed: () {
-                authManager.signOut();
+              onPressed: () async {
+                await PushNotifications.removeFCMToken();
+                await authManager.signOut();
                 context.pushNamed(LoginPageWidget.routeName);
               },
               iconSize: 30,
@@ -458,8 +468,22 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(16.0),
-            child: Center(
-              child: Text('Account page is not available yet, user can log out by pressing button on top right corner.')
+            // Button that allows the user to enable or disable push notifications while on desktop.
+            child: ElevatedButton(
+              onPressed: () async {
+                notificationsBool = !notificationsBool;
+
+                await PushNotifications.setAllowNotifications(notificationsBool);
+              
+                setState(() {
+                  if (notificationsBool == true) {
+                    notificationsButton = 'Disable Push Notifications';
+                  } else {
+                    notificationsButton = 'Enable Push Notifications';
+                  }
+                });
+              },
+              child: Text(notificationsButton),
             )
           )
         )

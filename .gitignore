@@ -9,4 +9,6 @@ dist/
 *.ckpt
 # Widget Preview related
 .widget_preview/
-supabase\.temp
+supabase/functions/service-account.js
+supabase/functions/service-account.json
+.env

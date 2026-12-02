@@ -13,6 +13,10 @@ import 'flutter_flow/internationalization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'firebase_options.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:flutter/foundation.dart';
+import '/push_notifications.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,11 +32,14 @@ void main() async {
   await SupaFlow.initialize();
   debugPrint('STEP 5: SupaFlow initialized');
 
-  WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
-  options: DefaultFirebaseOptions.currentPlatform,
+    options: DefaultFirebaseOptions.currentPlatform,
   );
   debugPrint('STEP 6: Firebase Initialized');
+
+  // Initialize notification listeners.
+  await PushNotifications.init();
+  debugPrint('STEP 7: Push notifications initialized');
 
   runApp(MyApp());
 }
