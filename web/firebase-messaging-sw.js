@@ -36,6 +36,10 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage(async (payload) => {
   console.log('Received background message:', payload);
 
+  if (payload.notification) {
+    return;
+  }
+
   const notificationTitle = payload.notification.title;
   const notificationOptions = {
     body: payload.notification?.body || '',
