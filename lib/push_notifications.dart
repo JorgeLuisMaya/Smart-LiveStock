@@ -174,7 +174,7 @@ class PushNotifications {
             .from('profiles')
             .update({
               'fcm_token': token,
-              'allowed notifications': true
+              'allowed_notifications': true
             })
             .eq('id', curUser.id);
 
