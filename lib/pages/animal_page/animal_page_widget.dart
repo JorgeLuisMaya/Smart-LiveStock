@@ -590,9 +590,9 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.symmetric(
-                                                  horizontal: 8,
-                                                  vertical: 10,
-                                                ),
+                                              horizontal: 8,
+                                              vertical: 10,
+                                            ),
                                             child: Text('Measurement ID'),
                                           )
                                         ),
@@ -600,9 +600,9 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.symmetric(
-                                                  horizontal: 8,
-                                                  vertical: 10,
-                                                ),
+                                              horizontal: 8,
+                                              vertical: 10,
+                                            ),
                                             child: Text('Station ID'),
                                           )
                                         ),
@@ -610,9 +610,9 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.symmetric(
-                                                  horizontal: 8,
-                                                  vertical: 10,
-                                                ),
+                                              horizontal: 8,
+                                              vertical: 10,
+                                            ),
                                             child: Text('Measurement (lb)'),
                                           )
                                         ),
@@ -620,9 +620,9 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.symmetric(
-                                                  horizontal: 8,
-                                                  vertical: 10,
-                                                ),
+                                              horizontal: 8,
+                                              vertical: 10,
+                                            ),
                                             child: Text('Weight Change (lb)'),
                                           )
                                         ),
@@ -630,9 +630,9 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.symmetric(
-                                                  horizontal: 8,
-                                                  vertical: 10,
-                                                ),
+                                              horizontal: 8,
+                                              vertical: 10,
+                                            ),
                                             child: Text('Battery %'),
                                           )
                                         ),
@@ -640,9 +640,9 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.symmetric(
-                                                  horizontal: 8,
-                                                  vertical: 10,
-                                                ),
+                                              horizontal: 8,
+                                              vertical: 10,
+                                            ),
                                             child: Text('Possible Drinking Event'),
                                           )
                                         ),
@@ -650,9 +650,9 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.symmetric(
-                                                  horizontal: 8,
-                                                  vertical: 10,
-                                                ),
+                                              horizontal: 8,
+                                              vertical: 10,
+                                            ),
                                             child: Text('Possible Refill Event'),
                                           )
                                         ),
@@ -660,9 +660,9 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
                                             padding: EdgeInsets.symmetric(
-                                                  horizontal: 8,
-                                                  vertical: 10,
-                                                ),
+                                              horizontal: 8,
+                                              vertical: 10,
+                                            ),
                                             child: Text('Time'),
                                           )
                                         ),
