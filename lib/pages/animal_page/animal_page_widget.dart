@@ -12,7 +12,9 @@ import 'package:to_csv/to_csv.dart' as exportCSV;
 import '/auth/base_auth_user_provider.dart';
 
 class AnimalPageWidget extends StatefulWidget {
-  const AnimalPageWidget({super.key});
+  const AnimalPageWidget({super.key, this.stationID});
+
+  final String? stationID;
 
   static String routeName = 'AnimalPage';
   static String routePath = '/animalPage';
@@ -25,11 +27,6 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
   late AnimalPageModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
-
-  final _future = SupaFlow.client
-      .from('measurement_history')
-      .select('*, stations(*)')
-      .eq('station_id', station_num);
 
   List<List<String>> listOfLists = [];
 
@@ -48,6 +45,11 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final future = SupaFlow.client
+      .from('measurement_history')
+      .select('*, stations(*)')
+      .eq('station_id', widget.stationID ?? '00000');
+    
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -525,7 +527,7 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                 /// ///////////////////////////////////////
                 Expanded(
                   child: FutureBuilder(
-                    future: _future,
+                    future: future,
                     builder: (context, snapshot) {
                       if (snapshot.hasError) {
                         return Center(child: Text('Error loading measurements: ${snapshot.error}'));

@@ -123,7 +123,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: AnimalPageWidget.routeName,
           path: AnimalPageWidget.routePath,
-          builder: (context, params) => AnimalPageWidget(),
+          builder: (context, params) => AnimalPageWidget(
+            stationID: params.getParam(
+              'station_id',
+              ParamType.String
+            ),
+          ),
         ),
         FFRoute(
           name: AccountPageWidget.routeName,
