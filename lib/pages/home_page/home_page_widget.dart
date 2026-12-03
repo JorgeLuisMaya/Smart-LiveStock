@@ -8,8 +8,6 @@ import 'home_page_model.dart';
 export 'home_page_model.dart';
 import '/auth/base_auth_user_provider.dart';
 
-String station_num = '0';
-
 class HomePageWidget extends StatefulWidget {
   const HomePageWidget({super.key});
 
@@ -529,8 +527,10 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                               icon: Icons.water_drop,
                               color: Colors.blue,
                               onTap: () {
-                                station_num = station['station_id'];
-                                context.pushNamed(AnimalPageWidget.routeName);
+                                context.pushNamed(
+                                  AnimalPageWidget.routeName, 
+                                  queryParameters: {'station_id': station['station_id'].toString()},
+                                );
                               },
                             )
                         ],
