@@ -13,3 +13,4 @@ supabase/functions/service-account.js
 supabase/functions/service-account.json
 .env
 .dart_tool/
+.firebase/
