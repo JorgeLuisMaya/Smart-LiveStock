@@ -589,56 +589,80 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                                         TableCell (
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
-                                            padding: EdgeInsets.all(8),
+                                            padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                             child: Text('Measurement ID'),
                                           )
                                         ),
                                         TableCell (
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
-                                            padding: EdgeInsets.all(8),
+                                            padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                             child: Text('Station ID'),
                                           )
                                         ),
                                         TableCell (
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
-                                            padding: EdgeInsets.all(8),
+                                            padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                             child: Text('Measurement (lb)'),
                                           )
                                         ),
                                         TableCell (
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
-                                            padding: EdgeInsets.all(8),
+                                            padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                             child: Text('Weight Change (lb)'),
                                           )
                                         ),
                                         TableCell (
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
-                                            padding: EdgeInsets.all(8),
+                                            padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                             child: Text('Battery %'),
                                           )
                                         ),
                                         TableCell (
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
-                                            padding: EdgeInsets.all(8),
+                                            padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                             child: Text('Possible Drinking Event'),
                                           )
                                         ),
                                         TableCell (
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
-                                            padding: EdgeInsets.all(8),
+                                            padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                             child: Text('Possible Refill Event'),
                                           )
                                         ),
                                         TableCell (
                                           verticalAlignment: TableCellVerticalAlignment.middle,
                                           child: Padding (
-                                            padding: EdgeInsets.all(8),
+                                            padding: EdgeInsets.symmetric(
+                                                  horizontal: 8,
+                                                  vertical: 10,
+                                                ),
                                             child: Text('Time'),
                                           )
                                         ),
