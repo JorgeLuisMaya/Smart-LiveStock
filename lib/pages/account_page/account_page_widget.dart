@@ -468,22 +468,54 @@ class _AccountPageWidgetState extends State<AccountPageWidget> {
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(16.0),
-            // Button that allows the user to enable or disable push notifications while on desktop.
-            child: ElevatedButton(
-              onPressed: () async {
-                notificationsBool = !notificationsBool;
+            child: Column(
+              children: [
+                Center(
+                  child: Text(
+                    'Account Page',
+                    style: TextStyle(
+                      fontSize: 20
+                    ),
+                  ),
+                ),
+                Icon(
+                  Icons.person,
+                  color: Colors.black,
+                  size: 180.0,
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  heightFactor: 2,
+                  child: Text(
+                    'Email: ${currentUserEmail}',
+                    style: TextStyle(
+                      fontSize: 20,
+                    ),
+                  ),
+                ),
+                // Button that allows the user to enable or disable push notifications while on desktop.
+                ElevatedButton(
+                  onPressed: () async {
+                    notificationsBool = !notificationsBool;
 
-                await PushNotifications.setAllowNotifications(notificationsBool);
-              
-                setState(() {
-                  if (notificationsBool == true) {
-                    notificationsButton = 'Disable Push Notifications';
-                  } else {
-                    notificationsButton = 'Enable Push Notifications';
-                  }
-                });
-              },
-              child: Text(notificationsButton),
+                    await PushNotifications.setAllowNotifications(notificationsBool);
+
+                    setState(() {
+                      if (notificationsBool == true) {
+                        notificationsButton = 'Disable Push Notifications';
+                      } else {
+                        notificationsButton = 'Enable Push Notifications';
+                      }
+                    });
+                  },
+                  child: Text(
+                    notificationsButton,
+                    style: TextStyle(
+                      fontSize: 20
+                    ),
+                  ),
+                )
+              ]
             )
           )
         )
