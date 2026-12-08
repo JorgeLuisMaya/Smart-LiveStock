@@ -48,7 +48,8 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
     final future = SupaFlow.client
       .from('measurement_history')
       .select('*, stations(*)')
-      .eq('station_id', widget.stationID ?? '00000');
+      .eq('station_id', widget.stationID ?? '00000')
+      .order('measurement_id', ascending: true);
     
     return GestureDetector(
       onTap: () {
@@ -496,30 +497,31 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                /// Search Bar
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: TextField(
-                    controller: _model.searchController,
-                    focusNode: _model.searchFocusNode,
-                    decoration: InputDecoration(
-                      hintText: "Search",
-                      prefixIcon: Icon(Icons.search),
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(vertical: 15),
+                Center(
+                  child: SizedBox(
+                    width: 300,
+                    height: 35,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color.fromARGB(255, 163, 197, 255),
+                      ),
+                      onPressed: () async {
+                        context.pushNamed(
+                          AnimalGraphPageWidget.routeName, 
+                          queryParameters: {'station_id': widget.stationID},
+                        );
+                      },
+                      child: Text(
+                        'Show graph for this station',
+                        style: TextStyle(
+                          fontSize: 20,
+                          color: Colors.black,
+                        )
+                      ), 
                     ),
-                    onSubmitted: (value) {
-                      // TODO: Implement search logic
-                      print("Searching for $value");
-                    },
                   ),
                 ),
-
-                SizedBox(height: 30),
-
+                SizedBox(height: 5),
                 /// ///////////////////////////////////////
                 ///
                 /// Table for the stations
@@ -551,10 +553,6 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
                         ];
                         listOfLists.add(data);
                       }
-
-                      // if (!loggedIn) {
-                      //   return Center(child: Text('User needs to be logged in to view the table and download the CSV.'));
-                      // }
                       if (measurements.length == 0) {
                         return Center(child: Text('Table is empty or cannot be accessed.'));
                       }
