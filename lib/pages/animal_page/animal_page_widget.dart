@@ -49,7 +49,7 @@ class _AnimalPageWidgetState extends State<AnimalPageWidget> {
       .from('measurement_history')
       .select('*, stations(*)')
       .eq('station_id', widget.stationID ?? '00000')
-      .order('measurement_id', ascending: true);
+      .order('measurement_id', ascending: false);
     
     return GestureDetector(
       onTap: () {
