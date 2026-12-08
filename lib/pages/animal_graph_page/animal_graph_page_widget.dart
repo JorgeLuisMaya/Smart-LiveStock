@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'animal_graph_page_model.dart';
 export 'animal_graph_page_model.dart';
 import '/auth/base_auth_user_provider.dart';
+import 'package:fl_chart/fl_chart.dart';
 
 class AnimalGraphPageWidget extends StatefulWidget {
   const AnimalGraphPageWidget({super.key, this.stationID});
@@ -44,10 +45,14 @@ class _AnimalGraphPageWidgetState extends State<AnimalGraphPageWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final fifteenDaysAgo = DateTime.now().subtract(const Duration(days: 15));
+    
     final future = SupaFlow.client
       .from('measurement_history')
-      .select('*, stations(*)')
-      .eq('station_id', widget.stationID ?? '00000');
+      .select('time, measurement, weight_change, possible_drinking_event, possible_refill_event')
+      .eq('station_id', widget.stationID ?? '00000')
+      .gte('time', fifteenDaysAgo.toIso8601String())
+      .order('time', ascending: true);
     
     return GestureDetector(
       onTap: () {
@@ -461,11 +466,111 @@ class _AnimalGraphPageWidgetState extends State<AnimalGraphPageWidget> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Center(
+                  child: Text(
+                    'Time vs Water Drank Graph for Station #${widget.stationID}',
+                    style: TextStyle(
+                      fontSize: 20, 
+                      color: Colors.black,
+                    )
+                  ), 
+                ),
+                SizedBox(height: 5),
                 /// ///////////////////////////////////////
                 ///
                 /// Graph
                 ///
                 /// ///////////////////////////////////////
+                Expanded(
+                  child: FutureBuilder(
+                    future: future,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasError) {
+                        return Center(child: Text('Error loading graph for this station: ${snapshot.error}'));
+                      }
+
+                      if (!snapshot.hasData) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+
+                      final measurements = snapshot.data ?? [];
+
+                      if (measurements.length == 0) {
+                        return Center(child: Text('No measurements were found for this station.'));
+                      }
+
+                      final spots = <FlSpot>[];
+
+                      for (int i = 0; i < measurements.length; i++) {
+                        final amountDrunk = measurements[i]['weight_change'].toDouble().abs();
+
+                        spots.add(FlSpot(i.toDouble(), amountDrunk));
+                      }
+
+                      return FractionallySizedBox(
+                        child: LineChart(
+                          LineChartData(
+                            lineBarsData: [
+                              LineChartBarData(
+                                spots: spots,
+                                isCurved: false,
+                                barWidth: 4,
+                                color: Colors.blue,
+                                belowBarData: BarAreaData(show: false),
+                              ),
+                            ],
+                            titlesData: FlTitlesData(
+                              show: true,
+                              leftTitles: AxisTitles(
+                                sideTitles: SideTitles(
+                                  reservedSize: 44,
+                                  showTitles: true
+                                )
+                              ),
+                              rightTitles: AxisTitles(
+                                sideTitles: SideTitles(
+                                  showTitles: false
+                                )
+                              ),
+                              bottomTitles: AxisTitles(
+                                sideTitles: SideTitles(
+                                  reservedSize: 15,
+                                  showTitles: true,
+                                  interval: 1,
+                                  getTitlesWidget: (value, meta) {
+                                    final index = value.toInt();
+
+                                    if (index < 0 || index >= measurements.length) {
+                                      return const SizedBox.shrink();
+                                    }
+                  
+                                    final time = measurements[index]['time'].toString();
+                  
+                                    return Text(
+                                      time.substring(5, 10),
+                                      style: TextStyle(fontSize: 10),
+                                    );
+                                  },
+                                )
+                              ),
+                              topTitles: AxisTitles(
+                                sideTitles: SideTitles(
+                                  showTitles: false
+                                )
+                              ),
+                            ),
+                            gridData: FlGridData(show: true),
+                            borderData: FlBorderData(show: true),
+                            minY: 0,
+                            minX: 0,
+                            maxX: 15,
+                          ),
+                          curve: Curves.linear,
+                        )
+                      );
+                    }
+                  )
+                ),
               ],
             ),
           ),

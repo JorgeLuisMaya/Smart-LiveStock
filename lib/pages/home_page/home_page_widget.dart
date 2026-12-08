@@ -469,28 +469,28 @@ class _HomePageWidgetState extends State<HomePageWidget> {
               children: [
 
                 /// Search Bar
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: TextField(
-                    controller: _model.searchController,
-                    focusNode: _model.searchFocusNode,
-                    decoration: InputDecoration(
-                      hintText: "Find station by ID",
-                      prefixIcon: Icon(Icons.search),
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(vertical: 15),
-                    ),
-                    onSubmitted: (value) {
-                      // TODO: Implement search logic
-                      print("Searching for $value");
-                    },
-                  ),
-                ),
+                // Container(
+                //   decoration: BoxDecoration(
+                //     color: Colors.grey[200],
+                //     borderRadius: BorderRadius.circular(30),
+                //   ),
+                //   child: TextField(
+                //     controller: _model.searchController,
+                //     focusNode: _model.searchFocusNode,
+                //     decoration: InputDecoration(
+                //       hintText: "Find station by ID",
+                //       prefixIcon: Icon(Icons.search),
+                //       border: InputBorder.none,
+                //       contentPadding: EdgeInsets.symmetric(vertical: 15),
+                //     ),
+                //     onSubmitted: (value) {
+                //       // TODO: Implement search logic
+                //       print("Searching for $value");
+                //     },
+                //   ),
+                // ),
 
-                SizedBox(height: 30),
+                SizedBox(height: 5),
 
                 /// Feature Grid
                 /// ///////////////////////////////////////
