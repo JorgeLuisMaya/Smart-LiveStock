@@ -45,13 +45,20 @@ class _AnimalGraphPageWidgetState extends State<AnimalGraphPageWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final fifteenDaysAgo = DateTime.now().subtract(const Duration(days: 15));
-    
+    final now = DateTime.now();
+
+    final fifteenDaysAgo = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).subtract(const Duration(days: 15));
+
     final future = SupaFlow.client
       .from('measurement_history')
       .select('time, measurement, weight_change, possible_drinking_event, possible_refill_event')
       .eq('station_id', widget.stationID ?? '00000')
       .gte('time', fifteenDaysAgo.toIso8601String())
+      .lte('time', now.toIso8601String())
       .order('time', ascending: true);
     
     return GestureDetector(
@@ -500,13 +507,39 @@ class _AnimalGraphPageWidgetState extends State<AnimalGraphPageWidget> {
                       }
 
                       final spots = <FlSpot>[];
+                      final dates = <int, String>{};
 
                       for (int i = 0; i < measurements.length; i++) {
-                        final amountDrunk = measurements[i]['weight_change'].toDouble().abs();
+                        final curMeasurement = measurements[i];
 
-                        spots.add(FlSpot(i.toDouble(), amountDrunk));
+                        final curTime = DateTime.parse(
+                          curMeasurement['time'].toString(),
+                        );
+
+                        final measurement =
+                            (curMeasurement['measurement'] as num?)?.toDouble();
+
+                        if (measurement != null) {
+                          final day = DateTime(
+                            curTime.year,
+                            curTime.month,
+                            curTime.day,
+                          ).difference(fifteenDaysAgo).inDays;
+
+                          if (day >= 0 && day <= 15) {
+                            if (spots.isNotEmpty && spots.last.x == day.toDouble()) {
+                              spots.removeLast();
+                            }
+
+                            spots.add(FlSpot(
+                              day.toDouble(),
+                              measurement,
+                            ));
+
+                            dates[day] = '${curTime.month}/${curTime.day}';
+                          }
+                        }
                       }
-
                       return FractionallySizedBox(
                         child: LineChart(
                           LineChartData(
@@ -522,6 +555,14 @@ class _AnimalGraphPageWidgetState extends State<AnimalGraphPageWidget> {
                             titlesData: FlTitlesData(
                               show: true,
                               leftTitles: AxisTitles(
+                                axisNameWidget: Text(
+                                  'Measurements',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    color: Colors.black
+                                  ),
+                                ),
+                                axisNameSize: 15,
                                 sideTitles: SideTitles(
                                   reservedSize: 44,
                                   showTitles: true
@@ -533,22 +574,26 @@ class _AnimalGraphPageWidgetState extends State<AnimalGraphPageWidget> {
                                 )
                               ),
                               bottomTitles: AxisTitles(
+                                axisNameWidget: Text(
+                                  'Dates',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    color: Colors.black
+                                  ),
+                                ),
+                                axisNameSize: 15,
                                 sideTitles: SideTitles(
-                                  reservedSize: 15,
+                                  reservedSize: 30,
                                   showTitles: true,
                                   interval: 1,
                                   getTitlesWidget: (value, meta) {
                                     final index = value.toInt();
 
-                                    if (index < 0 || index >= measurements.length) {
-                                      return const SizedBox.shrink();
-                                    }
-                  
-                                    final time = measurements[index]['time'].toString();
-                  
+                                    final curDate = dates[index] ?? '';
+
                                     return Text(
-                                      time.substring(5, 10),
-                                      style: TextStyle(fontSize: 10),
+                                      curDate,
+                                      style: const TextStyle(fontSize: 10),
                                     );
                                   },
                                 )
@@ -563,7 +608,7 @@ class _AnimalGraphPageWidgetState extends State<AnimalGraphPageWidget> {
                             borderData: FlBorderData(show: true),
                             minY: 0,
                             minX: 0,
-                            maxX: 15,
+                            maxX: 14,
                           ),
                           curve: Curves.linear,
                         )
